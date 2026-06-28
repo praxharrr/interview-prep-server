@@ -1,8 +1,12 @@
 import express from "express"
 import cors from "cors"
 import dotenv from "dotenv"
+import connectDB from "./db"
+import userRoutes from "./routes/userRoutes"
 
 dotenv.config()
+
+connectDB()
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -12,6 +16,8 @@ app.use(cors())
 app.use(express.json())
 
 // Routes
+app.use("/api", userRoutes)
+
 app.get("/", (req, res) => {
   res.json({ message: "Interview Prep Server is running! 🚀" })
 })
@@ -26,6 +32,7 @@ app.get("/api/test", (req, res) => {
     }
   })
 })
+
 app.post("/api/submit-answer", (req, res) => {
   const { question, answer } = req.body
 
@@ -46,6 +53,7 @@ app.post("/api/submit-answer", (req, res) => {
     }
   })
 })
+
 // Start server
 app.listen(PORT, () => {
   console.log(`✅ Server running on http://localhost:${PORT}`)
