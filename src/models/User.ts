@@ -1,6 +1,5 @@
 import mongoose, { Schema, Document } from "mongoose"
 
-// Interface — defines the shape in TypeScript
 export interface IUser extends Document {
   name: string
   email: string
@@ -8,7 +7,6 @@ export interface IUser extends Document {
   createdAt: Date
 }
 
-// Schema — defines the shape in MongoDB
 const UserSchema = new Schema<IUser>({
   name: { 
     type: String, 
@@ -17,11 +15,13 @@ const UserSchema = new Schema<IUser>({
   email: { 
     type: String, 
     required: true, 
-    unique: true 
+    unique: true,
+    lowercase: true
   },
   password: { 
     type: String, 
-    required: true 
+    required: true,
+    minlength: 6
   },
   createdAt: { 
     type: Date, 
@@ -29,7 +29,6 @@ const UserSchema = new Schema<IUser>({
   }
 })
 
-// Model — this is what we use to interact with the database
 const User = mongoose.model<IUser>("User", UserSchema)
 
 export default User
