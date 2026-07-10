@@ -1,3 +1,4 @@
+import aiRoutes from "./routes/aiRoutes"
 import dotenv from "dotenv"
 dotenv.config()
 
@@ -19,7 +20,7 @@ app.use(express.json())
 // Routes
 app.use("/api/auth", authRoutes)
 app.use("/api", userRoutes)
-
+app.use("/api/ai", aiRoutes)
 app.get("/", (req, res) => {
   res.json({ message: "Interview Prep Server is running! 🚀" })
 })
