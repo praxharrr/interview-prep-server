@@ -7,7 +7,7 @@ console.log("Gemini API Key:", process.env.GEMINI_API_KEY)
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY as string)
 
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+const model = genAI.getGenerativeModel({ model: "gemini-pro" })
 
 // Generate interview questions
 export const generateQuestions = async (role: string, level: string) => {
